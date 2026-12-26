@@ -1,0 +1,9 @@
+# Repo app dan worktree adalah git checkout terpisah
+/tekstur-ios/
+/wt/
+
+.env
+.env.*
+!.env.example
+*:Zone.Identifier
+__pycache__/

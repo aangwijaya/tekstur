@@ -55,5 +55,13 @@ _Avoid_: Dupe, rekomendasi, alternatif
 ### Pembuktian
 
 **Uji Warna**:
-Percobaan apakah orang bisa mencocokkan foto dirinya memakai lipstik asli dengan **Simulasi** dari **Shade** yang sama.
+Percobaan apakah **Penebak** bisa mencocokkan foto **Model** memakai lipstik asli dengan **Simulasi** dari **Shade** yang sama.
 _Avoid_: Tes akurasi, QA
+
+**Model**:
+Orang yang memakai lipstik asli dan difoto untuk **Uji Warna**.
+_Avoid_: Peserta, tester
+
+**Penebak**:
+Orang yang mencocokkan foto **Model** dengan **Simulasi** tanpa tahu jawabannya.
+_Avoid_: Peserta, tester, juri

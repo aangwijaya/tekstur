@@ -20,11 +20,22 @@ Katalog awal sekitar 30 shade dari 3–4 merek lokal, dibeli dan diukur sendiri 
 
 **Tidak masuk v1:** AR live, AI generatif, foundation, blush, alis, deteksi warna kulit, monetisasi, dan Android.
 
+## Pembagian kerja
+
+| Repo | Isi | Visibilitas |
+|---|---|---|
+| `tekstur` | Ops dan Lead: rencana, ADR, glosarium, issue | Privat |
+| `tekstur-ios` | Semua kode aplikasi dan alat Uji Warna | Publik, tanpa data Katalog |
+
+- **Human** memulai pekerjaan dan me-merge. **Lead** merencanakan dan memeriksa, tidak me-merge.
+- `tekstur-ios` memakai `dev` untuk kerja harian; `main` hanya berubah lewat rilis yang di-merge Human.
+- Sampai Uji Warna lulus, Lead mengerjakan `tekstur-ios` langsung. Setelah itu orchestrator (`ops/`) dari zweihander-ops dipasang dan disesuaikan ke Swift.
+
 ## Urutan kerja
 
 | Tahap | Isi | Lanjut kalau |
 |---|---|---|
-| 1. Uji Warna | 5 lipstik matte, 5 orang, skrip sederhana di laptop | Minimal 18 dari 25 tebakan benar |
+| 1. Uji Warna | 5 lipstik matte, 1 model, 5 penebak, skrip di `tekstur-ios` | Minimal 18 dari 25 tebakan benar |
 | 2. Aplikasi iOS | Swift lewat xtool di WSL, dipasang ke iPhone | Alur v1 lancar di iPhone asli |
 | 3. TestFlight | 30 penguji, target sekitar akhir Maret 2027 | Minimal 10 orang membeli shade pilihannya, dan minimal 8 dari 10 pembeli bilang warnanya sesuai |
 | 4. Setelah terbukti | Android (Kotlin), blush, alis, foundation, komisi afiliasi | |
@@ -32,14 +43,16 @@ Katalog awal sekitar 30 shade dari 3–4 merek lokal, dibeli dan diukur sendiri 
 ### Uji Warna
 
 - 5 lipstik matte dari minimal 2 merek, termasuk dua pasang yang warnanya mirip.
-- 5 orang dengan warna kulit dan bibir beragam, difoto sebelum dan sesudah memakai lipstik.
-- Tiap orang melihat foto dirinya memakai lipstik asli, lalu menebak shade-nya dari 5 simulasi. Tebakan acak hanya benar sekitar 5 dari 25.
+- 1 model, difoto dengan bibir polos lalu dengan tiap lipstik, di tempat dan cahaya yang sama.
+- 5 penebak melihat foto lipstik asli, lalu memilih yang cocok dari 5 simulasi. Total 25 tebakan; tebakan acak hanya benar sekitar 5.
+- Lulus berarti cukup layak untuk mulai membuat aplikasi, hanya untuk warna bibir model itu. Sebelum TestFlight, tambahkan 2–3 model dengan warna bibir berbeda, terutama yang lebih gelap.
 - Kalau gagal, perbaiki maksimal dua putaran. Kalau tetap gagal, konsep dipikir ulang sebelum aplikasi dibuat.
 - Pakai aplikator sekali pakai.
 
 ## Risiko dan biaya
 
-- **xtool belum dicoba**, dan lisensi Xcode perlu dibaca karena xtool memakai SDK dari Xcode. Cadangannya Mac bekas atau Mac di cloud.
+- **xtool belum dicoba**, dan lisensi Xcode perlu dibaca karena xtool memakai SDK dari Xcode. Cadangannya macOS CI di GitHub Actions (gratis untuk repo publik) atau Mac bekas.
+- **Kode `tekstur-ios` bisa dibaca siapa saja**, termasuk rumus warnanya. Data Katalog tidak boleh masuk ke sana.
 - **Hasil Uji Warna hanya berlaku untuk matte.** Satin dan glossy perlu diuji lagi sebelum masuk Katalog.
-- **Foto peserta adalah data pribadi.** Minta izin dulu, dan jangan simpan fotonya di repo git.
+- **Foto peserta adalah data pribadi.** Minta izin dulu, dan jangan simpan fotonya di repo mana pun.
 - **Biaya:** lipstik untuk uji dan Katalog, serta akun Apple Developer $99/tahun sebelum TestFlight.
